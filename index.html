@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
@@ -26,6 +26,7 @@
     .cover { padding: 2em 1em; text-align: center; background: linear-gradient(135deg, #2c5aa0 0%, #4a7bc0 100%); color: white; margin-bottom: 2em; border-radius: 8px; }
     .cover h1 { color: white; border: none; font-size: 2em; margin: 0 0 0.5em; }
     .cover p { font-size: 1.1em; opacity: 0.95; }
+    .markdown-section pre.mermaid { background: #fafafa; border: 1px solid #eee; }
   </style>
 </head>
 <body>
@@ -40,6 +41,16 @@
       coverpage: true,
       onlyCover: false,
       subMaxLevel: 3,
+      markdown: {
+        renderer: {
+          code: function(code, lang) {
+            if (lang === 'mermaid') {
+              return '<div class="mermaid">' + code + '</div>';
+            }
+            return this.origin.code.apply(this, arguments);
+          }
+        }
+      },
       search: {
         paths: 'auto',
         placeholder: '搜索章节、关键词...',
@@ -61,6 +72,12 @@
     };
   </script>
   <script src="https://cdn.jsdelivr.net/npm/docsify@4"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>
+    if (window.mermaid) {
+      mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose', flowchart: { curve: 'basis' } });
+    }
+  </script>
   <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/plugins/search.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/plugins/zoom-image.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/plugins/copy-code.min.js"></script>
