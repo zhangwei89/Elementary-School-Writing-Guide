@@ -1,87 +1,78 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>小学写作指南——考场作文高分策略与实战训练</title>
-  <meta name="description" content="小学三至六年级应试作文指导书,围绕考场评分标准,系统讲解审题、立意、提纲、篇章打磨、亮点制造、各类作文写法、素材积累与考前冲刺。" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E📖%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css" />
+  <meta name="description" content="覆盖写人、写事、写景等常见题型的可复用模板与点评方法。">
+  <meta name="theme-color" content="#c0392b">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@4.13.0/lib/themes/vue.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.css">
+
   <style>
     :root {
-      --theme-color: #2c5aa0;
-      --theme-color-secondary: #4a7bc0;
+      --theme-color: #c0392b;
+      --theme-color-dark: #922b21;
+      --theme-color-light: #f5b7b1;
+      --sidebar-width: 280px;
     }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif; }
+    .markdown-section h1 { color: var(--theme-color); border-bottom: 2px solid var(--theme-color-light); padding-bottom: .3em; }
+    .markdown-section h2 { color: var(--theme-color-dark); }
+    .markdown-section h3 { color: var(--theme-color-dark); }
+    .markdown-section blockquote { border-left: 4px solid var(--theme-color); background: #fdf2ef; }
+    .sidebar { background: #fafafa; }
+    .sidebar ul li.active > a { color: var(--theme-color); border-left: 3px solid var(--theme-color); background: #fdf2ef; }
     .app-name-link img { display: none; }
-    .markdown-section p { line-height: 1.8; }
-    .markdown-section h1 { font-size: 1.8em; padding-bottom: 0.3em; border-bottom: 2px solid #2c5aa0; }
-    .markdown-section h2 { font-size: 1.5em; border-bottom: 1px solid #eee; padding-bottom: 0.3em; margin-top: 1.5em; }
-    .markdown-section blockquote {
-      border-left: 4px solid #2c5aa0;
-      background: #f5f8fc;
-      padding: 0.6em 1em;
-      margin: 1em 0;
-    }
+    .app-name-link { color: var(--theme-color) !important; }
+    .markdown-section a { color: var(--theme-color-dark); }
+    .markdown-section a:hover { color: var(--theme-color); }
+    .pagination-item-label { color: var(--theme-color-dark); }
+    .pagination-item:hover { border-color: var(--theme-color); }
+    code, pre { font-family: "JetBrains Mono", Consolas, Monaco, monospace; }
     .markdown-section table { display: table; width: 100%; }
-    .cover { padding: 2em 1em; text-align: center; background: linear-gradient(135deg, #2c5aa0 0%, #4a7bc0 100%); color: white; margin-bottom: 2em; border-radius: 8px; }
-    .cover h1 { color: white; border: none; font-size: 2em; margin: 0 0 0.5em; }
-    .cover p { font-size: 1.1em; opacity: 0.95; }
-    .markdown-section pre.mermaid { background: #fafafa; border: 1px solid #eee; }
+    .markdown-section table tr:nth-child(2n) { background: #fdf2ef; }
+    .markdown-section p.tip { background: #fff5ee; border-left-color: var(--theme-color); }
   </style>
 </head>
 <body>
-  <div id="app">加载中,请稍候...</div>
+  <div id="app">加载中…</div>
+
   <script>
     window.$docsify = {
       name: '小学写作指南',
-      nameLink: '#/',
-      repo: '',
+      repo: 'https://github.com/zhangwei89/Elementary-School-Writing-Guide',
       loadSidebar: true,
       loadNavbar: true,
-      coverpage: true,
-      onlyCover: false,
-      subMaxLevel: 3,
-      markdown: {
-        renderer: {
-          code: function(code, lang) {
-            if (lang === 'mermaid') {
-              return '<div class="mermaid">' + code + '</div>';
-            }
-            return this.origin.code.apply(this, arguments);
-          }
-        }
-      },
+      coverpage: false,
+      auto2top: true,
+      subMaxLevel: 2,
+      maxLevel: 4,
       search: {
+        placeholder: '搜索书名、章节、内容',
+        noData: '没有找到结果',
         paths: 'auto',
-        placeholder: '搜索章节、关键词...',
-        noData: '未找到结果',
         depth: 6
+      },
+      pagination: {
+        previousText: '上一章',
+        nextText: '下一章',
+        crossChapter: true
       },
       copyCode: {
         buttonText: '复制',
         errorText: '复制失败',
         successText: '已复制'
-      },
-      pagination: {
-        previousText: '上一章',
-        nextText: '下一章',
-        crossChapter: true,
-        crossChapterText: true
-      },
-      progress: { position: 'top', color: '#2c5aa0' }
+      }
     };
   </script>
-  <script src="https://cdn.jsdelivr.net/npm/docsify@4"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
-  <script>
-    if (window.mermaid) {
-      mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose', flowchart: { curve: 'basis' } });
-    }
-  </script>
-  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/plugins/search.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/plugins/zoom-image.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/plugins/copy-code.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/docsify-pagination@2/dist/docsify-pagination.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/plugins/progress.min.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4.13.0/lib/docsify.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4.13.0/lib/plugins/search.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify-pagination@2.10.1/dist/docsify-pagination.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify-copy-code@3.0.3/dist/docsify-copy-code.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-bash.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-markdown.min.js"></script>
 </body>
 </html>
